@@ -165,7 +165,7 @@
       }
     }, 1000);
 
-    // 4. KIRIM RSVP KE GOOGLE SHEETS
+        // 4. KIRIM RSVP KE GOOGLE SHEETS
     document.getElementById('rsvp-form').addEventListener('submit', function(e) {
       e.preventDefault();
       const btn = document.getElementById('submit-btn');
@@ -181,15 +181,18 @@
 
       fetch(SCRIPT_URL, {
         method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
         body: JSON.stringify(payload)
       })
-      .then(res => res.json())
       .then(() => {
         alert("Terima kasih! Konfirmasi dan ucapan Anda telah tersimpan.");
         document.getElementById('input-ucapan').value = "";
-        loadWishes(); // Refresh daftar ucapan
+        setTimeout(loadWishes, 1500);
       })
-      .catch(err => alert("Gagal mengirim data. Periksa URL Apps Script."))
+      .catch(err => alert("Gagal mengirim data. Periksa koneksi internet."))
       .finally(() => {
         btn.disabled = false;
         btn.innerText = "Kirim Konfirmasi";
