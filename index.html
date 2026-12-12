@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-serif-title { font-family: 'Cormorant Garamond', serif; }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800 overflow-hidden" id="body">
+
+  <!-- AUDIO LATAR -->
+  <audio id="bg-music" loop>
+    <source src="assets/musik.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- TOMBOL MUSIK MENGAMBANG -->
+  <button id="music-btn" onclick="toggleMusic()" class="hidden fixed bottom-5 right-5 z-40 bg-amber-800 text-white p-3 rounded-full shadow-lg hover:bg-amber-900 transition">
+    🎵
+  </button>
+
+  <!-- 1. COVER PEMBUKA (LOCK SCREEN) -->
+  <section id="cover" class="fixed inset-0 z-50 bg-stone-900 text-white flex flex-col items-center justify-center text-center p-6 transition-transform duration-700">
+    <p class="uppercase tracking-widest text-xs text-amber-300 mb-2">The Wedding of</p>
+    <h1 class="font-serif-title text-5xl md:text-6xl mb-6">Rifki & Pasangan</h1>
+    
+    <div class="bg-white/10 backdrop-blur-sm px-6 py-4 rounded-xl mb-8 max-w-sm w-full border border-white/20">
+      <p class="text-xs text-stone-300 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+      <h2 id="guest-name" class="text-lg font-semibold text-amber-200">Tamu Undangan</h2>
+    </div>
+
+    <button onclick="openInvitation()" class="bg-amber-700 hover:bg-amber-600 text-white font-medium px-6 py-3 rounded-full shadow-lg transition flex items-center gap-2">
+      <span>✉️ Buka Undangan</span>
+    </button>
+  </section>
+
+  <!-- 2. KONTEN UTAMA UNDANGAN -->
+  <main class="max-w-lg mx-auto bg-white min-h-screen shadow-sm">
+    
+    <!-- HERO & COUNTDOWN -->
+    <section class="py-16 px-6 text-center bg-stone-100">
+      <p class="text-xs uppercase tracking-widest text-stone-500 mb-2">Walimatul Ursy</p>
+      <h2 class="font-serif-title text-4xl text-stone-800 mb-4">Rifki & Pasangan</h2>
+      <p class="text-sm text-stone-600 mb-8">Sabtu, 20 Februari 2027</p>
+
+      <!-- Countdown Box -->
+      <div id="countdown" class="grid grid-cols-4 gap-2 max-w-xs mx-auto text-center">
+        <div class="bg-white p-3 rounded-lg shadow-sm"><span id="days" class="block text-xl font-bold text-amber-800">0</span><span class="text-[10px] uppercase">Hari</span></div>
+        <div class="bg-white p-3 rounded-lg shadow-sm"><span id="hours" class="block text-xl font-bold text-amber-800">0</span><span class="text-[10px] uppercase">Jam</span></div>
+        <div class="bg-white p-3 rounded-lg shadow-sm"><span id="minutes" class="block text-xl font-bold text-amber-800">0</span><span class="text-[10px] uppercase">Menit</span></div>
+        <div class="bg-white p-3 rounded-lg shadow-sm"><span id="seconds" class="block text-xl font-bold text-amber-800">0</span><span class="text-[10px] uppercase">Detik</span></div>
+      </div>
+    </section>
+
+    <!-- DETAIL ACARA & MAPS -->
+    <section class="py-12 px-6 text-center space-y-6">
+      <h3 class="font-serif-title text-3xl text-amber-900">Waktu & Lokasi</h3>
+      <div class="p-5 border border-stone-200 rounded-xl space-y-2">
+        <h4 class="font-semibold text-lg">Akad Nikah & Resepsi</h4>
+        <p class="text-sm text-stone-600">Pukul 09.00 WIB - Selesai</p>
+        <p class="text-sm text-stone-500">Gedung Serbaguna / Alamat Lengkap Lokasi Acara, Subang</p>
+        <a href="https://maps.google.com" target="_blank" class="inline-block mt-3 text-xs bg-stone-800 text-white px-4 py-2 rounded-lg hover:bg-stone-700">
+          📍 Buka Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- FORM RSVP & UCAPAN -->
+    <section class="py-12 px-6 bg-stone-50 border-t border-stone-200">
+      <h3 class="font-serif-title text-3xl text-center text-amber-900 mb-6">Konfirmasi Kehadiran & Doa</h3>
+      
+      <form id="rsvp-form" class="space-y-4 bg-white p-5 rounded-xl shadow-sm border border-stone-100">
+        <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">Nama Lengkap</label>
+          <input type="text" id="input-nama" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" placeholder="Nama Anda">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Kehadiran</label>
+            <select id="input-kehadiran" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">
+              <option value="Hadir">Hadir</option>
+              <option value="Tidak Hadir">Tidak Hadir</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-stone-600 mb-1">Jumlah Tamu</label>
+            <select id="input-jumlah" class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm">
+              <option value="1">1 Orang</option>
+              <option value="2">2 Orang</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-stone-600 mb-1">Ucapan & Doa</label>
+          <textarea id="input-ucapan" rows="3" required class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-700" placeholder="Tuliskan doa terbaik untuk kedua mempelai..."></textarea>
+        </div>
+
+        <button type="submit" id="submit-btn" class="w-full bg-amber-800 hover:bg-amber-900 text-white font-medium py-2.5 rounded-lg text-sm transition">
+          Kirim Konfirmasi
+        </button>
+      </form>
+
+      <!-- DAFTAR UCAPAN DARI GOOGLE SHEETS -->
+      <div class="mt-8">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-500 mb-3">Ucapan & Doa Masuk</h4>
+        <div id="wishes-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+          <p class="text-xs text-stone-400 text-center py-4">Memuat ucapan...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // GANTI DENGAN URL WEB APP GOOGLE APPS SCRIPT KAMU
+    const SCRIPT_URL = "PASTE_URL_APPS_SCRIPT_KAMU_DI_SINI";
+
+    // 1. AMBIL NAMA TAMU DARI PARAMETER URL (?to=Nama+Tamu)
+    const urlParams = new URLSearchParams(window.location.search);
+    const guest = urlParams.get('to');
+    if (guest) {
+      document.getElementById('guest-name').innerText = guest;
+      document.getElementById('input-nama').value = guest;
+    }
+
+    // 2. BUKA UNDANGAN & PUTAR MUSIK
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-btn');
+    let isPlaying = false;
+
+    function openInvitation() {
+      document.getElementById('cover').classList.add('-translate-y-full');
+      document.getElementById('body').classList.remove('overflow-hidden');
+      musicBtn.classList.remove('hidden');
+      music.play().then(() => { isPlaying = true; }).catch(() => {});
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        musicBtn.innerText = "🔇";
+      } else {
+        music.play();
+        musicBtn.innerText = "🎵";
+      }
+      isPlaying = !isPlaying;
+    }
+
+    // 3. COUNTDOWN TIMER (Ubah tanggal target di bawah)
+    const targetDate = new Date("Feb 20, 2027 09:00:00").getTime();
+    setInterval(() => {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+      if (diff > 0) {
+        document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+      }
+    }, 1000);
+
+    // 4. KIRIM RSVP KE GOOGLE SHEETS
+    document.getElementById('rsvp-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+      btn.innerText = "Mengirim...";
+
+      const payload = {
+        nama: document.getElementById('input-nama').value,
+        kehadiran: document.getElementById('input-kehadiran').value,
+        jumlah: document.getElementById('input-jumlah').value,
+        ucapan: document.getElementById('input-ucapan').value
+      };
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify(payload)
+      })
+      .then(res => res.json())
+      .then(() => {
+        alert("Terima kasih! Konfirmasi dan ucapan Anda telah tersimpan.");
+        document.getElementById('input-ucapan').value = "";
+        loadWishes(); // Refresh daftar ucapan
+      })
+      .catch(err => alert("Gagal mengirim data. Periksa URL Apps Script."))
+      .finally(() => {
+        btn.disabled = false;
+        btn.innerText = "Kirim Konfirmasi";
+      });
+    });
+
+    // 5. AMBIL & TAMPILKAN UCAPAN DARI GOOGLE SHEETS
+    function loadWishes() {
+      if (SCRIPT_URL.includes("PASTE_URL")) return;
+      fetch(SCRIPT_URL)
+        .then(res => res.json())
+        .then(data => {
+          const container = document.getElementById('wishes-list');
+          if (data.length === 0) {
+            container.innerHTML = '<p class="text-xs text-stone-400 text-center">Belum ada ucapan.</p>';
+            return;
+          }
+          container.innerHTML = data.map(item => `
+            <div class="bg-white p-3 rounded-lg border border-stone-200 shadow-xs">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-semibold text-xs text-stone-800">${item.nama}</span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full ${item.kehadiran === 'Hadir' ? 'bg-emerald-100 text-emerald-700' : 'bg-stone-200 text-stone-600'}">${item.kehadiran}</span>
+              </div>
+              <p class="text-xs text-stone-600">${item.ucapan}</p>
+            </div>
+          `).join('');
+        });
+    }
+
+    loadWishes();
+  </script>
+</body>
+</html>
